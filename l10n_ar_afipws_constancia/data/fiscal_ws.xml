@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Vikingo Software
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Reemplazo de ws_sr_padron_a5: mismo endpoint (personaServiceA5) y mismos
+         métodos, pero ARCA autoriza el ticket de acceso para este servicio -->
+    <record id="fiscal_ws_constancia_inscripcion" model="l10n_ar.fiscal.ws">
+        <field name="name">Padrón: Constancia de Inscripción</field>
+        <field name="code">ws_sr_constancia_inscripcion</field>
+        <field
+            name="production_url"
+        >https://aws.arca.gob.ar/sr-padron/webservices/personaServiceA5?wsdl</field>
+        <!-- awshomo.arca.gob.ar no envía el certificado intermedio (Sectigo) y la
+             verificación SSL falla; el mismo endpoint en afip.gov.ar funciona -->
+        <field
+            name="homologation_url"
+        >https://awshomo.afip.gov.ar/sr-padron/webservices/personaServiceA5?wsdl</field>
+    </record>
+
+    <record id="constancia_dummy" model="l10n_ar.fiscal.ws.mapping">
+        <field name="name">Constancia de Inscripción: prueba de disponibilidad</field>
+        <field name="code">dummy</field>
+        <field name="fiscal_ws_id" ref="fiscal_ws_constancia_inscripcion" />
+        <field name="method_name">dummy</field>
+        <field name="auth_style">none</field>
+    </record>
+
+    <record id="constancia_person" model="l10n_ar.fiscal.ws.mapping">
+        <field name="name">Constancia de Inscripción: datos de una persona</field>
+        <field name="code">person</field>
+        <field name="fiscal_ws_id" ref="fiscal_ws_constancia_inscripcion" />
+        <field name="method_name">getPersona_v2</field>
+        <field name="auth_style">plain</field>
+    </record>
+
+    <record id="constancia_idPersona" model="l10n_ar.fiscal.ws.mapping.line">
+        <field name="mapping_id" ref="constancia_person" />
+        <field name="sequence">10</field>
+        <field name="name">idPersona</field>
+        <field name="source">field</field>
+        <field name="value">l10n_ar_vat</field>
+        <field name="format">int</field>
+    </record>
+</odoo>

@@ -1,6 +1,6 @@
 # l10n_ar_afipws_constancia
 
-Módulo para Odoo 18.0 que hace que `l10n_ar_afipws` (ingadhoc) consulte el padrón de
+Módulo para Odoo 19.0 que hace que `l10n_ar_fiscal_ws` (ingadhoc) consulte el padrón de
 ARCA con el servicio `ws_sr_constancia_inscripcion`, en lugar del deprecado
 `ws_sr_padron_a5`.
 

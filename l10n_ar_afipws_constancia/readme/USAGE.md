@@ -5,5 +5,5 @@ Relaciones de Clave Fiscal.
 Uso: en la ficha de un contacto con CUIT, hacer clic en el botón **ARCA Constancia** y
 confirmar los datos que propone el asistente.
 
-Cuando ingadhoc incorpore la corrección en `l10n_ar_afipws` 18.0, este módulo se puede
-desinstalar.
+Cuando ingadhoc incorpore la corrección en `l10n_ar_fiscal_ws` 19.0, este módulo se
+puede desinstalar.

@@ -1,2 +1,1 @@
-from . import afipws_connection
-from . import res_company
+from . import fiscal_ws_mapping
